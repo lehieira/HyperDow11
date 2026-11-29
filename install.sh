@@ -248,7 +248,12 @@ install_antigravity_assets() {
     log_ok "Workspace .agents/ synced at $ws_agents"
   fi
 
-  log_ok "Installed 24 Global Core Skills, 5 Plugins (17 skills), 9 Rules & AGENTS.md"
+  local skill_count plugin_count plugin_skill_count rule_count
+  skill_count="$(find "$ag_src/skills" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
+  plugin_count="$(find "$ag_src/plugins" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
+  plugin_skill_count="$(find "$ag_src/plugins" -mindepth 3 -maxdepth 3 -type d | wc -l | tr -d ' ')"
+  rule_count="$(find "$ag_src/rules" -maxdepth 1 -name '*.md' -type f | wc -l | tr -d ' ')"
+  log_ok "Installed $skill_count Global Core Skills, $plugin_count Plugins ($plugin_skill_count skills), $rule_count Rules & AGENTS.md"
 }
 
 # ---------------- Main Execution ----------------

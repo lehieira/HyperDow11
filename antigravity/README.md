@@ -27,7 +27,7 @@ flowchart TD
 
 ---
 
-## 📜 2. Danh Mục 9 Bộ Quy Tắc Cốt Lõi (`rules/`)
+## 📜 2. Danh Mục 10 Bộ Quy Tắc Cốt Lõi (`rules/`)
 
 | Quy tắc (Rule File) | Vai trò & Kỷ luật thực thi |
 | :--- | :--- |
@@ -40,10 +40,11 @@ flowchart TD
 | **`vercel-sandbox-deployer.md`** | **Sao lưu GitHub & Deploy Sandbox** — Nguyên tắc *"No GitHub Backup = No Vercel Deploy"*. Bắt buộc đẩy Git Tag backup lên GitHub thành công trước khi deploy preview. |
 | **`software-diagram-architect.md`** | **Kiến trúc & Vẽ biểu đồ phần mềm** — Tự động phân tích code thật để vẽ Use Case, Sequence, ERD, Class, Flowchart xuất chuẩn Markdown, PlantUML, Draw.io và Desktop. |
 | **`memory-bank.md`** | **Bộ nhớ phiên làm việc lâu dài** — Quản trị trạng thái qua `.antigravity/` (`activeContext.md`, `progress.md`), chống full-scan lãng phí context token. |
+| **`ponytail.md`** | **Kỷ luật Lazy Senior Dev chống over-engineering** — Áp dụng thang quyết định 6 bậc (`YAGNI -> reuse -> stdlib/native -> dependency sẵn có -> diff tối thiểu`), không bao giờ cắt bỏ bảo mật, 4 trạng thái UI hay TDD. |
 
 ---
 
-## 🛠️ 3. Danh Mục 24 Global Core Skills (`skills/` & `config/skills/`)
+## 🛠️ 3. Danh Mục 26 Global Core Skills (`skills/` & `config/skills/`)
 
 ### Nhóm Bảo Mật, UI/UX, Triển Khai & Thiết Kế (7 skills nền tảng)
 1. **`grill-me`**: Phỏng vấn làm rõ yêu cầu, đánh giá trade-off kỹ thuật và phê duyệt kế hoạch qua hộp câu hỏi trắc nghiệm tương tác `ask_question`.
@@ -66,7 +67,7 @@ flowchart TD
 16. **`memory-bank-manager`**: Khởi tạo, đồng bộ và nén file `.antigravity/` (`activeContext.md`, `progress.md`, `decisions.md`).
 17. **`skill-architect-generator`**: Meta-skill thiết kế skill/plugin mới, đồng bộ 2 thư mục trên Windows và kiểm định tự động qua `scripts/validate_skills.ps1`.
 
-### Nhóm Core Engineering & Quality (7 skills — Batch 2)
+### Nhóm Core Engineering, Quality & Lean (9 skills)
 18. **`systematic-debugging`**: Điều tra lỗi đa tầng (log, network, DB state, `git bisect`, race condition) khi chưa rõ nguyên nhân gốc.
 19. **`tdd-test-architect`**: Thiết kế Unit/Integration/Contract/E2E test fixtures, mocking boundary và dữ liệu giả lập sạch PII.
 20. **`code-review-auditor`**: Tự review `git diff` theo 5 trục (edge cases, concurrency, resource leak, clean code, diff hygiene).
@@ -74,6 +75,8 @@ flowchart TD
 22. **`api-contract-designer`**: Thiết kế REST/OpenAPI/tRPC, RFC 7807 error envelope, pagination, idempotency và versioning.
 23. **`database-architect-migrator`**: Chuẩn hóa schema/ràng buộc/index (`EXPLAIN ANALYZE`) và zero-downtime expand-contract migration.
 24. **`git-workflow-hygiene`**: Conventional Commits, phân nhánh sạch, xử lý conflict có kiểm thử và tránh force-push rủi ro.
+25. **`ponytail`**: Chế độ Lazy Senior Dev chống over-engineering (`lite`/`full`/`ultra`) áp dụng thang quyết định 6 bậc.
+26. **`ponytail-review`**: Kiểm định chất lượng & săn lùng bloat/over-engineering cho diff/commit/PR theo 6 trục (Bug, Risk, Scale, Missing test, Speed, Lean).
 
 ---
 

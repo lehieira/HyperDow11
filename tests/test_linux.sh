@@ -105,9 +105,9 @@ GLOBAL_CLI_COUNT="$(find "$SANDBOX_HOME/.gemini/skills" -mindepth 1 -maxdepth 1 
 RULES_COUNT="$(find "$SANDBOX_HOME/.gemini/config/rules" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')"
 PLUGINS_COUNT="$(find "$SANDBOX_HOME/.gemini/config/plugins" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
 
-assert_eq "24" "$GLOBAL_CFG_COUNT" "global config skills count"
-assert_eq "24" "$GLOBAL_CLI_COUNT" "global cli skills count"
-assert_eq "9" "$RULES_COUNT" "rules count"
+assert_eq "26" "$GLOBAL_CFG_COUNT" "global config skills count"
+assert_eq "26" "$GLOBAL_CLI_COUNT" "global cli skills count"
+assert_eq "10" "$RULES_COUNT" "rules count"
 assert_eq "5" "$PLUGINS_COUNT" "plugins count"
 
 assert_exists "$SANDBOX_HOME/.gemini/AGENTS.md"
