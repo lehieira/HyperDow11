@@ -461,9 +461,9 @@
       "id": "bs.skills",
       "group": "better_skill",
       "short_label": "Antigravity Skills & Plugins",
-      "label": "Better-Skill: Antigravity Global Skills (26), Plugins (5), Rules (10) & AGENTS.md",
+      "label": "Better-Skill: Antigravity Global Skills (27), Plugins (7 packs / 42 skills), Rules (10) & AGENTS.md",
       "badge": "AI-KIT",
-      "description": "Đồng bộ 26 Global Skills, 5 Plugins (17 skills), 10 Rules và AGENTS.md vào ~/.gemini/ (+ tùy chọn bấm W để sync .agents/ vào project).",
+      "description": "Đồng bộ 27 Global Skills (gồm windows-disk-cleanup), 7 Plugins (42 skills gồm security-audit-ops & artifact-static-audit), 10 Rules và AGENTS.md vào ~/.gemini/ (+ tùy chọn sync .agents/ vào project).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false

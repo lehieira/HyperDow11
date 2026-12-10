@@ -8,7 +8,7 @@ Bộ công cụ **2 chế độ** (**WinUI 3 Fluent Desktop UI** bằng `PySide6
    - Cài **Microsoft Store 2 tầng**: Tầng 1 `wsreset -i` + Tầng 2 tự động fallback sang **Microsoft DisplayCatalog & FE3 SOAP API** (`fe3.delivery.mp.microsoft.com`) thuần Python.
    - Chọn riêng lẻ từng ứng dụng mặc định Win 11 (**Photos, Snipping Tool, Calculator, Notepad, Paint, Clock, Camera, Sound Recorder, Media Player, Windows Terminal**), từng **Media Codec** (**HEIF/HEIC, WebP, RAW, AV1, VP9, Web Media, MPEG-2**), **Xbox/Gaming**, **VC++/.NET Runtimes**, **Standard Win 11 UX** (`Win+V`, Sideloading, MSA sign-in) và **WSL2**.
 2. **Better-Skill nâng cấp — Chọn từng option riêng biệt** *(giữ nguyên toàn bộ tài nguyên `antigravity/`, `terminal/`, `scripts/`)*:
-   - `bs.skills`: Đồng bộ 26 Global Core Skills, 5 Plugins (17 skills), 10 Rules & `AGENTS.md` vào `~/.gemini/` (+ tùy chọn `--workspace <dir>` đồng bộ `.agents/`).
+   - `bs.skills`: Đồng bộ 27 Global Core Skills (gồm `windows-disk-cleanup`), 7 Plugins (42 skills — bổ sung `security-audit-ops` & `artifact-static-audit`), 10 Rules & `AGENTS.md` vào `~/.gemini/` (+ tùy chọn `--workspace <dir>` đồng bộ `.agents/`).
    - `bs.git`: Cài Git for Windows (`Git.Git`).
    - `bs.wt`: Cài Windows Terminal `1.25.3131.0` & merge an toàn profile `/~` (kèm `.bak.<timestamp>`).
    - `bs.pwsh7`: Cài PowerShell `7.7.0` (`msixbundle` + fallback `winget`).

@@ -5,7 +5,7 @@ $ValidatorScript = Join-Path $RepoRoot "antigravity\skills\skill-architect-gener
 
 Describe "Better-Skill Repository & Windows Installer" {
     Context "AC-01: Packaged Antigravity Assets Integrity" {
-        It "validates all 26 global skills and 5 plugins (17 skills) with 0 errors" {
+        It "validates all 27 global skills and 7 plugins (42 skills) with 0 errors" {
             $skillsDir = Join-Path $RepoRoot "antigravity\skills"
             $pluginsDir = Join-Path $RepoRoot "antigravity\plugins"
             & $ValidatorScript -PrimaryRoot $skillsDir -MirrorRoot "" -PluginsRoot $pluginsDir -BuiltinRoot "" | Out-Null
@@ -138,11 +138,11 @@ Describe "Better-Skill Repository & Windows Installer" {
             $LASTEXITCODE | Should Be 0
 
             # Verify skills, rules, plugins, workspace
-            (Get-ChildItem (Join-Path $fakeHome ".gemini\config\skills") -Directory).Count | Should Be 26
-            (Get-ChildItem (Join-Path $fakeHome ".gemini\skills") -Directory).Count | Should Be 26
+            (Get-ChildItem (Join-Path $fakeHome ".gemini\config\skills") -Directory).Count | Should Be 27
+            (Get-ChildItem (Join-Path $fakeHome ".gemini\skills") -Directory).Count | Should Be 27
             (Get-ChildItem (Join-Path $fakeHome ".gemini\config\rules") -Filter "*.md").Count | Should Be 10
             (Get-ChildItem (Join-Path $fakeHome ".gemini\rules") -Filter "*.md").Count | Should Be 10
-            (Get-ChildItem (Join-Path $fakeHome ".gemini\config\plugins") -Directory).Count | Should Be 5
+            (Get-ChildItem (Join-Path $fakeHome ".gemini\config\plugins") -Directory).Count | Should Be 7
             (Join-Path $fakeHome ".gemini\AGENTS.md") | Should Exist
             (Join-Path $fakeWorkspace ".agents\skills") | Should Exist
             (Join-Path $fakeWorkspace ".agents\rules") | Should Exist
@@ -246,7 +246,7 @@ $sb = [scriptblock]::Create($code)
                 throw "Restricted iex execution failed (exit=$exitCode): $out"
             }
             $out | Should Not Match "running scripts is disabled|PSSecurityException"
-            $out | Should Match "Summary: 26 global \+ 17 plugin skills \(5 plugins\) checked, .*0 errors"
+            $out | Should Match "Summary: 27 global \+ 42 plugin skills \(7 plugins\) checked, .*0 errors"
             $out | Should Match "Done!"
         }
 

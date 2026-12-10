@@ -60,6 +60,7 @@ class HyperDow11Window(FluentWindow):
         self,
         catalog: Optional[Dict[str, Any]] = None,
         auto_probe: bool = True,
+        log_path: Optional[Path] = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -72,8 +73,11 @@ class HyperDow11Window(FluentWindow):
         self.last_probe_data: Dict[str, Any] = {}
         self._active_worker: Optional[Any] = None
 
-        ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-        self.log_path = self.repo_root / "logs" / f"hyperdow11-gui-{ts}.log"
+        if log_path is not None:
+            self.log_path = Path(log_path)
+        else:
+            ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+            self.log_path = self.repo_root / "logs" / f"hyperdow11-gui-{ts}.log"
         configure_logger(log_path=self.log_path, quiet=True)
 
         self.setWindowTitle(f"{__app_name__} v{__version__} — Windows 11 LTSC 2024 & Better-Skill")

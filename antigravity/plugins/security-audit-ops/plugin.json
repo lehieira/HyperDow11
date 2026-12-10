@@ -1,0 +1,11 @@
+{
+  "name": "security-audit-ops",
+  "displayName": "Security Audit & Blue-Team Ops",
+  "description": "Kiểm định bảo mật được ủy quyền cho Web/API, Container/Cloud, chuỗi cung ứng SBOM, tra cứu CVE/KEV/EPSS, quét Nmap, săn log Windows Event và đánh giá độ bền bản quyền phòng thủ.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Kiểm định bảo mật API (OpenAPI/JWT/GraphQL) và luồng phân quyền IDOR/BOLA cho hệ thống này",
+    "Rà soát lỗ hổng chuỗi cung ứng SBOM, lockfile và cấu hình Docker/Kubernetes trước khi triển khai",
+    "Phân tích Windows Event Logs và tra cứu mức độ nghiêm trọng CVE (KEV/EPSS)"
+  ]
+}

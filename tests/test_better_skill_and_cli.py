@@ -67,6 +67,30 @@ class TestModularBetterSkillOptions(unittest.TestCase):
             # Must NOT touch terminal/profile configs when only bs.skills runs
             self.assertFalse((fake_home / ".config" / "oh-my-posh").exists())
 
+    def test_packaged_curated_skills_and_blocked_skills_excluded(self) -> None:
+        ag_root = REPO_ROOT / "antigravity"
+        global_skills = {p.name for p in (ag_root / "skills").iterdir() if p.is_dir()}
+        self.assertIn("windows-disk-cleanup", global_skills)
+        self.assertGreaterEqual(len(global_skills), 27)
+
+        plugins_root = ag_root / "plugins"
+        sec_plugin = plugins_root / "security-audit-ops"
+        art_plugin = plugins_root / "artifact-static-audit"
+        self.assertTrue((sec_plugin / "plugin.json").exists())
+        self.assertTrue((art_plugin / "plugin.json").exists())
+
+        sec_skills = {p.name for p in (sec_plugin / "skills").iterdir() if p.is_dir()}
+        art_skills = {p.name for p in (art_plugin / "skills").iterdir() if p.is_dir()}
+        self.assertEqual(len(sec_skills), 12)
+        self.assertEqual(len(art_skills), 13)
+
+        all_packaged = global_skills | sec_skills | art_skills
+        forbidden = {
+            "dotnet-keygen", "dotnet-patcher", "binary-patcher", "binary-protection-bypass",
+            "anti-debugging-techniques", "writerpro-pentest", "frida-hooker", "nuitka-decryptor",
+        }
+        self.assertEqual(all_packaged & forbidden, set())
+
     def test_bs_omp_merges_profile_idempotently_with_backup(self) -> None:
         from hyperdow11.modules.better_skill import merge_powershell_profile
 

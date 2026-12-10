@@ -44,7 +44,7 @@ flowchart TD
 
 ---
 
-## 🛠️ 3. Danh Mục 26 Global Core Skills (`skills/` & `config/skills/`)
+## 🛠️ 3. Danh Mục 27 Global Core Skills (`skills/` & `config/skills/`)
 
 ### Nhóm Bảo Mật, UI/UX, Triển Khai & Thiết Kế (7 skills nền tảng)
 1. **`grill-me`**: Phỏng vấn làm rõ yêu cầu, đánh giá trade-off kỹ thuật và phê duyệt kế hoạch qua hộp câu hỏi trắc nghiệm tương tác `ask_question`.
@@ -77,10 +77,11 @@ flowchart TD
 24. **`git-workflow-hygiene`**: Conventional Commits, phân nhánh sạch, xử lý conflict có kiểm thử và tránh force-push rủi ro.
 25. **`ponytail`**: Chế độ Lazy Senior Dev chống over-engineering (`lite`/`full`/`ultra`) áp dụng thang quyết định 6 bậc.
 26. **`ponytail-review`**: Kiểm định chất lượng & săn lùng bloat/over-engineering cho diff/commit/PR theo 6 trục (Bug, Risk, Scale, Missing test, Speed, Lean).
+27. **`windows-disk-cleanup`**: Quét dung lượng ổ đĩa Windows, tìm cache dev (`node_modules`, Rust `target`, build `.NET`/`Java`, Python cache, WSL/Docker VHDX) và dọn dẹp an toàn.
 
 ---
 
-## 🧩 4. Danh Mục 5 Specialized Plugins (`config/plugins/` — 17 skills, Batch 3–5)
+## 🧩 4. Danh Mục 7 Specialized Plugins (`config/plugins/` — 42 skills)
 
 | Plugin | Skills đi kèm | Mục đích chính |
 | :--- | :--- | :--- |
@@ -89,6 +90,8 @@ flowchart TD
 | **`ai-agent-kit`** | `prompt-engineering-eval`, `rag-pipeline-architect`, `mcp-server-builder` | Prompt + Evals định lượng, RAG phân quyền/trích dẫn & xây dựng MCP Server |
 | **`java-enterprise-sql`** | `java-servlet-mvc-architect`, `sql-tuning-stored-proc` | Java Filter/Servlet/Service/DAO/JSP bảo mật & tối ưu SQL/deadlock |
 | **`data-browser-ops`** | `etl-csv-excel-pipeline`, `browser-e2e-playwright`, `api-load-testing-k6` | ETL CSV/Excel streaming chống Formula Injection, E2E Playwright & load test k6 |
+| **`security-audit-ops`** | `api-security-tester`, `web-app-scanner`, `web-logic-auditor`, `container-cloud-auditor`, `sbom-supply-chain-auditor`, `vulnerability-lookup`, `searching-exploit-db`, `network-scanner`, `windows-log-hunter`, `license-robustness-audit`, `pentest-script-generator`, `orchestrator-plugin-sdk` | Kiểm định bảo mật được ủy quyền (Web/API/Cloud/SBOM/CVE/Nmap/Windows Event Log) & đánh giá phòng thủ |
+| **`artifact-static-audit`** | `binary-identifier`, `dotnet-decompiler`, `java-decompiler`, `javascript-deobfuscator`, `electron-app-analyzer`, `electron-builder-unpacker`, `electron-builder-repacker`, `tauri-unpacker`, `pyinstaller-unpacker`, `rust-binary-analyzer`, `ida-nuitka-reconstructor`, `vm-and-bytecode-reverse`, `symbolic-execution-tools` | Phân tích tĩnh & rà soát bảo mật cho phần mềm sở hữu hoặc được ủy quyền (.NET, Java, JS, Electron, Tauri, Python, Rust) |
 
 > Chạy kiểm định toàn bộ Global Skills + Plugins bất kỳ lúc nào bằng:
 > `powershell -ExecutionPolicy Bypass -File "~/.gemini/config/skills/skill-architect-generator/scripts/validate_skills.ps1"`

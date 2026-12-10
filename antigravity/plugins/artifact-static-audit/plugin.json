@@ -1,0 +1,11 @@
+{
+  "name": "artifact-static-audit",
+  "displayName": "Artifact Static & Reverse Audit",
+  "description": "Phân tích tĩnh và rà soát kiến trúc/bảo mật cho phần mềm sở hữu hoặc được ủy quyền (.NET, Java, JS/TS sourcemap, Electron, Tauri, PyInstaller, Nuitka, Rust, bytecode và symbolic execution).",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Nhận diện stack, đóng gói và cấu trúc bảo mật cho gói ứng dụng Electron/Tauri sở hữu này",
+    "Phân tích tĩnh bundle JS/sourcemap hoặc mã nguồn .NET/Java để tìm endpoint và secret bị rò rỉ",
+    "Kiểm định kiến trúc binary Rust/Python và lập báo cáo điểm yếu bảo mật phòng thủ"
+  ]
+}
