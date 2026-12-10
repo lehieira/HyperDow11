@@ -67,8 +67,17 @@ class ToolLogger:
         self.log_path = Path(log_path) if log_path else None
         self.quiet = quiet
         self._ansi_enabled = self._enable_windows_ansi()
+        self._listeners: List[Any] = []
         if self.log_path:
             self.log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def add_listener(self, callback: Any) -> None:
+        if callback not in self._listeners:
+            self._listeners.append(callback)
+
+    def remove_listener(self, callback: Any) -> None:
+        if callback in self._listeners:
+            self._listeners.remove(callback)
 
     @staticmethod
     def _enable_windows_ansi() -> bool:
@@ -96,6 +105,12 @@ class ToolLogger:
                 with self.log_path.open("a", encoding="utf-8") as fh:
                     fh.write(plain_line + "\n")
             except OSError:
+                pass
+
+        for cb in list(self._listeners):
+            try:
+                cb(lvl, message)
+            except Exception:
                 pass
 
         if self.quiet:

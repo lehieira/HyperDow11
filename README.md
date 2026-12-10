@@ -1,6 +1,6 @@
-# HyperDow11 — Windows 11 Enterprise LTSC 2024 Restorer, Modular Better-Skill & Debloat CLI
+# HyperDow11 — Windows 11 Enterprise LTSC 2024 Restorer, Modular Better-Skill & Debloat
 
-Công cụ **thuần Terminal (Zero-UI)** viết hoàn toàn bằng **Python 3 Standard Library** (không cần `pip install`), dành cho **Windows 11 Enterprise LTSC 2024 (24H2 / Build 26100+)** với hệ thống **chọn từng tính năng / option riêng biệt**:
+Bộ công cụ **2 chế độ** (**WinUI 3 Fluent Desktop UI** bằng `PySide6-Fluent-Widgets` theo phong cách `pyBlackPearl` **+** **Terminal TUI/CLI** thuần Python Standard Library) dành cho **Windows 11 Enterprise LTSC 2024 (24H2 / Build 26100+)** với hệ thống **chọn từng tính năng / option riêng biệt**:
 
 1. **Khôi phục trọn bộ Windows 11 tiêu chuẩn trên LTSC 2024**:
    - Sửa 9 Windows Services thiết yếu & gỡ Group Policy/Registry chặn Store (tự động Backup JSON + hỗ trợ `--rollback`).
@@ -20,17 +20,35 @@ Công cụ **thuần Terminal (Zero-UI)** viết hoàn toàn bằng **Python 3 S
 
 ---
 
-## Cách sử dụng trên Terminal (Zero-UI)
+## Cách sử dụng
 
-### 1. Chế độ Modern Tabbed Terminal TUI (Phím mũi tên + Space)
-```cmd
+### 1. Chế độ Fluent Desktop UI (Windows 11 WinUI 3 — phong cách `pyBlackPearl`)
+Cửa sổ `FluentWindow` bo góc mềm, tự đồng bộ **Dark/Light Mode + màu Accent Windows 11**, Sidebar 7 trang (`Dashboard & LTSC`, `Apps & Codecs`, `Gaming & System`, `Better-Skill`, `Debloat`, `Console & Verify`, `Cài đặt`), công tắc `SwitchButton` riêng từng tính năng, tìm kiếm nhanh, chọn Workspace, hộp xác nhận 2 bước và khung Console stream log thời gian thực:
+
+```powershell
+# PowerShell: cài dependency 1 lần (PySide6-Fluent-Widgets) và mở giao diện Desktop (có tự nâng quyền Admin)
+.\setup_gui.cmd
+.\run_gui.cmd
+
+# Hoặc chạy nhanh không bật UAC (để xem giao diện / chạy Better-Skill User mode / Dry-Run)
+py -3 .\app.py
+```
+
+#### Đóng gói thành file độc lập `HyperDow11.exe` (PyInstaller)
+```powershell
+.\build.bat
+# File xuất ra tại: dist\HyperDow11.exe
+```
+
+### 2. Chế độ Modern Tabbed Terminal TUI (Zero-GUI, không cần cài thư viện ngoài)
+```powershell
 git clone https://github.com/lehieira/HyperDow11.git
 cd HyperDow11
-run.cmd
+.\run.cmd
 ```
-Hoặc chạy trực tiếp bằng Python:
-```cmd
-py -3 hyperdow11.py
+Hoặc chạy trực tiếp trong đúng tab PowerShell hiện tại:
+```powershell
+py -3 .\hyperdow11.py
 ```
 
 Giao diện **Tabbed Terminal TUI v1.1** (thuần Python Standard Library `msvcrt` + khung bo góc Unicode, không cần `pip install`) hiển thị gọn trong 1 màn hình với 8 Tab theo nhóm, badge trạng thái thực (`INSTALLED`/`MISSING`/`ADMIN`/`USER`) và khung mô tả chi tiết tiếng Việt:
