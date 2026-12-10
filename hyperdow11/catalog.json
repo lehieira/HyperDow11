@@ -1,0 +1,481 @@
+{
+  "version": "1.0.0",
+  "target_os": "Windows 11 Enterprise LTSC 2024 (24H2 / Build 26100+)",
+  "min_build_number": 26100,
+  "required_services": [
+    {"name": "wuauserv", "display_name": "Windows Update", "desired_start_type": "Manual", "must_start": true},
+    {"name": "bits", "display_name": "Background Intelligent Transfer Service", "desired_start_type": "Manual", "must_start": true},
+    {"name": "InstallService", "display_name": "Microsoft Store Install Service", "desired_start_type": "Manual", "must_start": true},
+    {"name": "ClipSVC", "display_name": "Client License Service", "desired_start_type": "Manual", "must_start": true},
+    {"name": "AppXSvc", "display_name": "AppX Deployment Service", "desired_start_type": "Manual", "must_start": false},
+    {"name": "LicenseManager", "display_name": "Windows License Manager Service", "desired_start_type": "Manual", "must_start": false},
+    {"name": "DoSvc", "display_name": "Delivery Optimization", "desired_start_type": "Automatic", "must_start": false},
+    {"name": "wlidsvc", "display_name": "Microsoft Account Sign-in Assistant", "desired_start_type": "Manual", "must_start": false},
+    {"name": "TrustedInstaller", "display_name": "Windows Modules Installer", "desired_start_type": "Manual", "must_start": false}
+  ],
+  "store_blocking_policies": [
+    {
+      "hive": "HKLM",
+      "subkey": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+      "name": "RemoveWindowsStore",
+      "blocking_value": 1,
+      "description": "Blocks Microsoft Store globally via Group Policy"
+    },
+    {
+      "hive": "HKCU",
+      "subkey": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+      "name": "RemoveWindowsStore",
+      "blocking_value": 1,
+      "description": "Blocks Microsoft Store for current user"
+    },
+    {
+      "hive": "HKLM",
+      "subkey": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+      "name": "DisableStoreApps",
+      "blocking_value": 1,
+      "description": "Disables launching Store apps"
+    },
+    {
+      "hive": "HKLM",
+      "subkey": "SOFTWARE\\Policies\\Microsoft\\Windows\\Appx",
+      "name": "AllowAllTrustedApps",
+      "blocking_value": 0,
+      "description": "Blocks trusted Appx/MSIX installation"
+    },
+    {
+      "hive": "HKLM",
+      "subkey": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "name": "DoNotConnectToWindowsUpdateInternetLocations",
+      "blocking_value": 1,
+      "description": "Prevents wsreset/Store from reaching Microsoft Update servers"
+    }
+  ],
+  "groups": [
+    {"id": "ltsc_core", "title": "1. Windows 11 LTSC 2024 Core (WinGet + Microsoft Store)"},
+    {"id": "apps", "title": "2. Windows 11 Everyday Built-in Apps"},
+    {"id": "codecs", "title": "3. Media Codecs & Image Extensions"},
+    {"id": "xbox", "title": "4. Xbox & Gaming Ecosystem"},
+    {"id": "runtimes", "title": "5. Essential Windows Runtimes"},
+    {"id": "system", "title": "6. Standard Windows 11 System Features"},
+    {"id": "better_skill", "title": "7. Better-Skill (Modular Antigravity + Terminal Stack)"},
+    {"id": "debloat", "title": "8. Windows 11 Debloat (Coming Soon - Next Discussion)"}
+  ],
+  "options": [
+    {
+      "id": "ltsc.preflight",
+      "group": "ltsc_core",
+      "label": "Repair Required Windows Services & Unblock Store Policies (Auto-Backup)",
+      "kind": "preflight",
+      "requires_admin": true,
+      "requires_ltsc_build": true
+    },
+    {
+      "id": "ltsc.winget",
+      "group": "ltsc_core",
+      "label": "WinGet / App Installer (Official microsoft/winget-cli + winget/msstore sources)",
+      "kind": "winget",
+      "requires_admin": true,
+      "requires_ltsc_build": true
+    },
+    {
+      "id": "ltsc.store",
+      "group": "ltsc_core",
+      "label": "Microsoft Store (2-Tier: wsreset -i + Official Microsoft FE3 SOAP Fallback)",
+      "kind": "store",
+      "requires_admin": true,
+      "requires_ltsc_build": true
+    },
+    {
+      "id": "ltsc.store_core",
+      "group": "ltsc_core",
+      "label": "Store Purchase App & Xbox Identity Provider (Sign-in & App Acquisition)",
+      "kind": "store_core",
+      "requires_admin": true,
+      "requires_ltsc_build": true,
+      "packages": [
+        {"name": "Microsoft Store Purchase App", "id": "9NBLGGH4LS1F", "source": "msstore", "check_type": "appx", "package_pattern": "Microsoft.StorePurchaseApp", "required": true},
+        {"name": "Xbox Identity Provider", "id": "9WZDNCRD1HKW", "source": "msstore", "check_type": "appx", "package_pattern": "Microsoft.XboxIdentityProvider", "required": true}
+      ]
+    },
+    {
+      "id": "app.photos",
+      "group": "apps",
+      "label": "Microsoft Photos",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFJBH4",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.Windows.Photos",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.snipping",
+      "group": "apps",
+      "label": "Snipping Tool",
+      "kind": "store_app",
+      "store_id": "9MZ95KL8MR0L",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.ScreenSketch",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.calculator",
+      "group": "apps",
+      "label": "Windows Calculator",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFHVN5",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsCalculator",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.notepad",
+      "group": "apps",
+      "label": "Windows Notepad (Modern)",
+      "kind": "store_app",
+      "store_id": "9MSMLRH6LZF3",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsNotepad",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.paint",
+      "group": "apps",
+      "label": "Microsoft Paint",
+      "kind": "store_app",
+      "store_id": "9PCFS5B6T72H",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.Paint",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.clock",
+      "group": "apps",
+      "label": "Windows Clock & Alarms",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFJ3PR",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsAlarms",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.camera",
+      "group": "apps",
+      "label": "Windows Camera",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFJBBG",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsCamera",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.recorder",
+      "group": "apps",
+      "label": "Windows Sound Recorder",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFHWKN",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsSoundRecorder",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.mediaplayer",
+      "group": "apps",
+      "label": "Windows Media Player",
+      "kind": "store_app",
+      "store_id": "9WZDNCRFJ3PT",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.ZuneMusic",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "app.terminal",
+      "group": "apps",
+      "label": "Windows Terminal (Store)",
+      "kind": "store_app",
+      "store_id": "9N0DX20HK701",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WindowsTerminal",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.heif",
+      "group": "codecs",
+      "label": "HEIF Image Extensions (iPhone HEIC support)",
+      "kind": "store_app",
+      "store_id": "9PMMSR1CGPWG",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.HEIFImageExtension",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.webp",
+      "group": "codecs",
+      "label": "WebP Image Extensions",
+      "kind": "store_app",
+      "store_id": "9PG2DK419DRG",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WebpImageExtension",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.raw",
+      "group": "codecs",
+      "label": "Raw Image Extension",
+      "kind": "store_app",
+      "store_id": "9NCTDW2W1BH8",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.RawImageExtension",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.av1",
+      "group": "codecs",
+      "label": "AV1 Video Extension",
+      "kind": "store_app",
+      "store_id": "9MVZQVXJBQ9V",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.AV1VideoExtension",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.vp9",
+      "group": "codecs",
+      "label": "VP9 Video Extensions",
+      "kind": "store_app",
+      "store_id": "9N4D0MSMP0PT",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.VP9VideoExtensions",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.webmedia",
+      "group": "codecs",
+      "label": "Web Media Extensions (OGG/Vorbis/Theora)",
+      "kind": "store_app",
+      "store_id": "9N5TDP8VCMHS",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.WebMediaExtensions",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "codec.mpeg2",
+      "group": "codecs",
+      "label": "MPEG-2 Video Extension",
+      "kind": "store_app",
+      "store_id": "9N95Q1ZZPMH4",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.MPEG2VideoExtension",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "xbox.services",
+      "group": "xbox",
+      "label": "Gaming Services",
+      "kind": "store_app",
+      "store_id": "9MWPM2CQNLHN",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.GamingServices",
+      "requires_admin": true,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "xbox.app",
+      "group": "xbox",
+      "label": "Xbox App",
+      "kind": "store_app",
+      "store_id": "9MV0B5HZVK9Z",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.GamingApp",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "xbox.gamebar",
+      "group": "xbox",
+      "label": "Xbox Game Bar",
+      "kind": "store_app",
+      "store_id": "9NZKPSTSNW4P",
+      "source": "msstore",
+      "check_type": "appx",
+      "package_pattern": "Microsoft.XboxGamingOverlay",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "rt.vcredist",
+      "group": "runtimes",
+      "label": "Microsoft Visual C++ 2015-2022 Redistributable (Auto Arch)",
+      "kind": "runtime_vcredist",
+      "requires_admin": true,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "rt.dotnet8",
+      "group": "runtimes",
+      "label": "Microsoft .NET Desktop Runtime 8",
+      "kind": "winget_app",
+      "winget_id": "Microsoft.DotNet.DesktopRuntime.8",
+      "source": "winget",
+      "check_type": "winget",
+      "requires_admin": true,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "sys.tweaks",
+      "group": "system",
+      "label": "Standard Win 11 UX (Sideloading, Clipboard History Win+V, MSA Sign-in)",
+      "kind": "system_tweaks",
+      "requires_admin": true,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "sys.wsl2",
+      "group": "system",
+      "label": "WSL2 & Virtual Machine Platform (Optional Windows Features)",
+      "kind": "optional_features",
+      "features": ["Microsoft-Windows-Subsystem-Linux", "VirtualMachinePlatform"],
+      "requires_admin": true,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.skills",
+      "group": "better_skill",
+      "label": "Better-Skill: Antigravity Global Skills (26), Plugins (5), Rules (10) & AGENTS.md",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.git",
+      "group": "better_skill",
+      "label": "Better-Skill: Git for Windows (Git.Git)",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.wt",
+      "group": "better_skill",
+      "label": "Better-Skill: Windows Terminal 1.25.3131.0 + Merge '/~' Profile",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.pwsh7",
+      "group": "better_skill",
+      "label": "Better-Skill: PowerShell 7.7.0 (MSIX Bundle + WinGet Fallback)",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.omp",
+      "group": "better_skill",
+      "label": "Better-Skill: Oh My Posh + custom.omp.json + PowerShell $PROFILE Merge",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.font",
+      "group": "better_skill",
+      "label": "Better-Skill: Persistent FiraCode Nerd Font (TTF Name ID 4 + ACL + Win32)",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "bs.ide_font",
+      "group": "better_skill",
+      "label": "Better-Skill: Merge FiraCode Nerd Font into VS Code & Antigravity IDE",
+      "kind": "better_skill",
+      "requires_admin": false,
+      "requires_ltsc_build": false
+    },
+    {
+      "id": "debloat.placeholder",
+      "group": "debloat",
+      "label": "[COMING SOON] Windows 11 LTSC Debloat Module (Ready for Next Discussion)",
+      "kind": "debloat",
+      "selectable": false,
+      "requires_admin": true,
+      "requires_ltsc_build": true
+    }
+  ],
+  "presets": {
+    "minimal": {
+      "label": "Minimal LTSC (WinGet + MS Store + Core Store + Media Codecs + Tweaks)",
+      "options": [
+        "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
+        "codec.heif", "codec.webp", "codec.raw", "codec.av1", "codec.vp9", "codec.webmedia", "codec.mpeg2",
+        "sys.tweaks"
+      ]
+    },
+    "standard": {
+      "label": "Standard Win 11 Experience (Recommended: Minimal + Everyday Win 11 Apps)",
+      "options": [
+        "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
+        "app.photos", "app.snipping", "app.calculator", "app.notepad", "app.paint",
+        "app.clock", "app.camera", "app.recorder", "app.mediaplayer", "app.terminal",
+        "codec.heif", "codec.webp", "codec.raw", "codec.av1", "codec.vp9", "codec.webmedia", "codec.mpeg2",
+        "sys.tweaks"
+      ]
+    },
+    "full": {
+      "label": "Full Win 11 + Gaming + Runtimes + WSL2 + Better-Skill",
+      "options": [
+        "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
+        "app.photos", "app.snipping", "app.calculator", "app.notepad", "app.paint",
+        "app.clock", "app.camera", "app.recorder", "app.mediaplayer", "app.terminal",
+        "codec.heif", "codec.webp", "codec.raw", "codec.av1", "codec.vp9", "codec.webmedia", "codec.mpeg2",
+        "xbox.services", "xbox.app", "xbox.gamebar",
+        "rt.vcredist", "rt.dotnet8",
+        "sys.tweaks", "sys.wsl2",
+        "bs.skills", "bs.git", "bs.wt", "bs.pwsh7", "bs.omp", "bs.font", "bs.ide_font"
+      ]
+    },
+    "better_skill": {
+      "label": "Better-Skill Full Suite (Skills + Terminal + Pwsh7 + Oh My Posh + Font + IDE)",
+      "options": [
+        "bs.skills", "bs.git", "bs.wt", "bs.pwsh7", "bs.omp", "bs.font", "bs.ide_font"
+      ]
+    }
+  }
+}

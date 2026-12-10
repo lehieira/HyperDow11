@@ -2,8 +2,9 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+.vscode/
 
-# Environment & Secrets
+# Environment & Secrets (secret-leak-prevention)
 .env
 .env.*
 *.pem
@@ -14,15 +15,43 @@ desktop.ini
 *.bak
 *.bak.*
 *.log
+*.reg
 *.sqlite
 *.db
 *.csv
+*.xlsx
+*.xls
 *.sql
 *.dump
+*.jsonl
 logs/
 tmp/
 temp/
 backups/
+uploads/
+storage/
+user_data/
+exports/
+
+# Downloaded Windows packages & archives
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.eappx
+*.emsix
+*.zip
+*.cab
+
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
 
 # Test scratch outputs
 TestResults/

@@ -1,18 +1,12 @@
-# Project Progress
+# Project Progress — HyperDow11
 
 ## Completed
-- [x] Clone repo gốc `Better-Skill` và hoàn tất Spec/Plan/Tasks
-- [x] T001–T003: Đóng gói `antigravity/`, `terminal/`, `.gitignore`, `.gitattributes`
-- [x] T004–T005: Viết tests TDD (`tests/BetterSkill.Tests.ps1`, `tests/test_linux.sh`)
-- [x] T006–T009: Viết detector scripts, `install.ps1`, `install.sh`, `README.md`
-- [x] T010–T011: Kiểm định pass 100% trên Windows PowerShell 5.1, PowerShell 7 và Linux `bash`; quét sạch PII/Secret và push lên GitHub
-- [x] Bugfix `linux-detect-eval-crash`: thay `eval "$DETECT_OUT"` bằng line-by-line parser trong `install.sh`, bọc `main()`, guard `stdin` cho pipe `curl | bash`
-- [x] Phase E: Chỉ Windows cài PowerShell 7.7.0 & Windows Terminal 1.25.3131.0 từ `.msixbundle` (`Add-AppxPackage` + fallback `winget`); Linux chỉ cài Oh My Posh + Nerd Font + `bash`/`zsh`
-- [x] Hardening & Skills Sync (`installer-hardening-and-skills-sync`):
-  - [x] Sửa triệt để crash `ExecutionPolicy = Restricted` (`Expand-ZipArchiveNative`, `Invoke-ScriptInMemory`, `Invoke-ExternalScriptBypassPolicy`, `Ensure-CurrentUserExecutionPolicy`)
-  - [x] Viết lại `Install-FiraCodeNerdFont` bền vững sau restart (binary TTF Full Name parser, HKLM/HKCU, cấp SID ACL `S-1-15-2-1`/`S-1-15-2-2`/`S-1-5-19` cho Windows Terminal & FontCache, self-healing)
-  - [x] Đồng bộ 2 skills mới (`ponytail`, `ponytail-review` -> 26 global skills) và 1 rule mới (`ponytail.md` -> 10 rules)
-  - [x] Pass 100%: PS 5.1 (12/12), PS 7 (12/12), Linux bash (5/5), live Windows font repair (18 faces)
+- [x] Better-Skill legacy baseline (26 global skills, 5 plugins / 17 skills, 10 rules, terminal themes, persistent FiraCode font) — giữ nguyên 100% tương thích ngược (`BetterSkill.Tests.ps1`: 12/12 PASS)
+- [x] Sync Git workspace `D:\MS Store` với `https://github.com/lehieira/HyperDow11.git` (`main`)
+- [x] Spec Kit Phase 1–3 (`hyperdow11-python`): `.specify/specs/hyperdow11-python/{spec.md, plan.md, tasks.md}`
+- [x] HyperDow11 Phase A–D: Core, Granular Selector, LTSC Modules (Preflight/WinGet/Store FE3/WindowsApps), Modular Better-Skill (7 options), Debloat Scaffold, CLI, `run.cmd`, `README.md`
+- [x] Kiểm định: 22/22 Python `unittest` PASS + 12/12 Pester `BetterSkill.Tests.ps1` PASS + `SECRET_PII_HITS=0`
+- [x] Commit & push `HyperDow11 v1.0.0` lên `https://github.com/lehieira/HyperDow11` (`main`)
 
-## In Progress / Backlog
-- Không còn task tồn đọng.
+## Next / Pending Discussion
+- [ ] Thiết kế & triển khai chi tiết các option **Windows 11 LTSC Debloat** (phân loại mức rủi ro, auto-backup & rollback) theo trao đổi tiếp theo của người dùng
