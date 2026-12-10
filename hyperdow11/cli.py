@@ -1,4 +1,4 @@
-"""HyperDow11 Main Terminal CLI (Zero-UI): Interactive Granular Option Selector & CLI Flags."""
+"""HyperDow11 Main Terminal CLI (Zero-UI): Modern Tabbed TUI & Non-Interactive CLI Flags."""
 
 from __future__ import annotations
 
@@ -29,32 +29,57 @@ from hyperdow11.modules.preflight import (
 from hyperdow11.modules.store import get_store_status, install_microsoft_store
 from hyperdow11.modules.windows_apps import install_selected_windows_options
 from hyperdow11.modules.winget import get_winget_status, install_winget, resolve_winget_executable
-from hyperdow11.selector import OptionSelector, load_catalog, resolve_cli_selection
+from hyperdow11.selector import load_catalog, resolve_cli_selection
+from hyperdow11.tui import (
+    ASCII_BOX,
+    UNICODE_BOX,
+    HyperDow11TUI,
+    Palette,
+    box_bottom,
+    box_line,
+    box_top,
+    render_catalog_overview,
+    supports_unicode_console,
+    truncate_visible,
+)
 from hyperdow11.verify import run_verification
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _print_banner(env_info: Dict[str, Any], wg_status: Dict[str, Any], st_status: Dict[str, Any], log_path: Path) -> None:
-    print()
-    print("=" * 74)
-    print(f"  {__app_name__} v{__version__} - Windows 11 LTSC 2024 Restorer & Modular Better-Skill CLI")
-    print("  Zero-UI Python Terminal Tool | Granular Option Selector | Official Sources")
-    print("=" * 74)
-    admin_str = "YES (Elevated)" if env_info["is_admin"] else "NO (User Mode)"
-    ltsc_str = "LTSC" if env_info["is_ltsc"] else "Non-LTSC"
-    wg_str = f"INSTALLED ({wg_status['version']})" if wg_status["installed"] else "NOT INSTALLED"
-    st_str = f"INSTALLED ({st_status['store_version']})" if st_status["store_installed"] else "NOT INSTALLED"
+    try:
+        cols = shutil.get_terminal_size(fallback=(92, 30)).columns
+    except Exception:
+        cols = 92
+    width = max(78, min(cols - 2, 108))
+    box = UNICODE_BOX if supports_unicode_console() else ASCII_BOX
+    pal = Palette(enabled=get_logger()._ansi_enabled)
 
-    print(
-        f"  OS       : {env_info['os_caption']} ({env_info['display_version']}, "
-        f"Build {env_info['build_number']}, {env_info['architecture']}, {ltsc_str})"
-    )
-    print(f"  Admin    : {admin_str}")
-    print(f"  WinGet   : {wg_str}")
-    print(f"  MS Store : {st_str}")
-    print(f"  Log File : {log_path}")
-    print("-" * 74)
+    admin_str = pal.green("ADMIN") if env_info["is_admin"] else pal.yellow("USER")
+    wg_str = pal.soft_green(wg_status["version"]) if wg_status["installed"] else pal.soft_yellow("MISSING")
+    st_str = pal.soft_green("OK") if st_status["store_installed"] else pal.soft_yellow("MISSING")
+    os_short = truncate_visible(str(env_info["os_caption"]).replace("Microsoft ", ""), 30)
+    sep = pal.dim(f" {box.v} ")
+
+    lines = [
+        box_top(width, box, pal),
+        box_line(
+            pal.accent(f"{__app_name__.upper()} v{__version__}")
+            + pal.dim("  Windows 11 LTSC 2024 Restorer & Modular Better-Skill CLI"),
+            width, box, pal,
+        ),
+        box_line(
+            pal.dim("OS: ") + pal.text(f"{os_short} {env_info['build_number']} ({env_info['architecture']})")
+            + sep + pal.dim("Role: ") + admin_str
+            + sep + pal.dim("WinGet: ") + wg_str
+            + sep + pal.dim("Store: ") + st_str,
+            width, box, pal,
+        ),
+        box_line(pal.dim("Log: ") + pal.dim(truncate_visible(str(log_path), width - 10)), width, box, pal),
+        box_bottom(width, box, pal),
+    ]
+    print("\n" + "\n".join(lines), flush=True)
 
 
 def execute_selected_options(
@@ -211,104 +236,6 @@ def run_rollback_workflow(
     return 1 if res["errors"] else 0
 
 
-def run_interactive_menu(
-    catalog: Dict[str, Any],
-    source_root: Path,
-    backup_root: Path,
-    work_root: Path,
-    log_path: Path,
-    initial_workspace: Optional[Path] = None,
-    force: bool = False,
-) -> int:
-    selector = OptionSelector(catalog, initial_preset="standard")
-    workspace: Optional[Path] = initial_workspace
-
-    while True:
-        env_info = get_system_environment()
-        wg_status = get_winget_status()
-        st_status = get_store_status()
-        _print_banner(env_info, wg_status, st_status, log_path)
-
-        for line in selector.render_menu_lines():
-            print(line)
-
-        print("-" * 74)
-        print(f"  Selected: {len(selector.selected_ids())} / {len(selector.selectable_options)} option(s)"
-              + (f"  |  Workspace: {workspace}" if workspace else ""))
-        print("  Commands:")
-        print("    <nums>    Toggle individual options (e.g. 1,3,5-8)")
-        print("    g <name>  Toggle entire group (ltsc_core|apps|codecs|xbox|runtimes|system|better_skill)")
-        print("    p <name>  Load preset (minimal|standard|full|better_skill)")
-        print("    w <path>  Set Better-Skill project workspace folder (or 'w clear')")
-        print("    all|none  Select all / Clear all")
-        print("    r | d     [r] Run selected options   |   [d] Dry-Run selected options")
-        print("    v | u | q [v] Verify health          |   [u] Rollback backup   |   [q] Quit")
-        print()
-
-        try:
-            raw = input("  HyperDow11> ").strip()
-        except (EOFError, KeyboardInterrupt):
-            print()
-            return 0
-
-        if not raw:
-            continue
-
-        cmd = raw.lower()
-        if cmd in ("q", "quit", "exit", "0"):
-            return 0
-        if cmd == "all":
-            selector.select_all()
-            continue
-        if cmd == "none":
-            selector.clear()
-            continue
-        if cmd == "v":
-            run_verification(catalog=catalog, env_info=env_info)
-            input("\n  Press Enter to return to checklist...")
-            continue
-        if cmd == "u":
-            run_rollback_workflow(catalog, env_info, backup_root, dry_run=False, force=force)
-            input("\n  Press Enter to return to checklist...")
-            continue
-        if cmd in ("r", "d"):
-            execute_selected_options(
-                catalog=catalog,
-                env_info=env_info,
-                selected_ids=selector.selected_ids(),
-                source_root=source_root,
-                backup_root=backup_root,
-                work_root=work_root,
-                workspace=workspace,
-                dry_run=(cmd == "d"),
-                force=force,
-            )
-            input("\n  Press Enter to return to checklist...")
-            continue
-        if cmd.startswith("g "):
-            try:
-                selector.toggle_group(raw[2:].strip())
-            except ValueError as exc:
-                get_logger().log("WARN", str(exc))
-            continue
-        if cmd.startswith("p "):
-            try:
-                selector.apply_preset(raw[2:].strip())
-            except ValueError as exc:
-                get_logger().log("WARN", str(exc))
-            continue
-        if cmd.startswith("w "):
-            val = raw[2:].strip().strip('"')
-            workspace = None if val.lower() == "clear" else Path(val)
-            continue
-
-        # Default: interpret as individual option indices / ranges like "1,3,5-8"
-        try:
-            selector.toggle_by_indices(raw)
-        except ValueError as exc:
-            get_logger().log("WARN", f"{exc} (Tip: enter numbers like 1,3,5-8 or 'r' to run)")
-
-
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hyperdow11",
@@ -332,7 +259,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
 
-    # Ensure UTF-8 console output on Windows terminals
     if hasattr(sys.stdout, "reconfigure"):
         try:
             sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -345,7 +271,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         log_path = REPO_ROOT / "logs" / f"hyperdow11-{ts}.log"
 
-    configure_logger(log_path=log_path)
+    logger = configure_logger(log_path=log_path)
     catalog = load_catalog()
     backup_root = REPO_ROOT / "backups"
     work_root = REPO_ROOT / "temp"
@@ -353,14 +279,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     try:
         if args.list_options:
-            selector = OptionSelector(catalog, initial_preset=None)
-            print(f"{__app_name__} v{__version__} - Available Granular Options:")
-            print("=" * 74)
-            for line in selector.render_menu_lines():
-                print(line)
-            print("\nPresets (--profile <name>):")
-            for pname, pmeta in catalog["presets"].items():
-                print(f"  - {pname:<14} {pmeta['label']}")
+            try:
+                cols = shutil.get_terminal_size(fallback=(96, 30)).columns
+            except Exception:
+                cols = 96
+            print(render_catalog_overview(catalog, width=cols - 2, use_color=logger._ansi_enabled))
             return 0
 
         env_info = get_system_environment()
@@ -391,7 +314,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     skip_expr=args.skip,
                 )
             except ValueError as exc:
-                get_logger().log("ERROR", str(exc))
+                logger.log("ERROR", str(exc))
                 return 2
 
             _print_banner(env_info, get_winget_status(), get_store_status(), log_path)
@@ -407,21 +330,40 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 force=args.force,
             )
 
-        # Default: launch Zero-UI Interactive Terminal Multi-Select Menu
-        return run_interactive_menu(
+        # Default: Modern Zero-Flicker Tabbed Terminal TUI
+        tui = HyperDow11TUI(
             catalog=catalog,
-            source_root=REPO_ROOT,
-            backup_root=backup_root,
-            work_root=work_root,
-            log_path=log_path,
+            get_env_fn=get_system_environment,
+            get_wg_fn=get_winget_status,
+            get_st_fn=get_store_status,
+            execute_fn=lambda ids, ws, is_dry: execute_selected_options(
+                catalog=catalog,
+                env_info=get_system_environment(),
+                selected_ids=ids,
+                source_root=REPO_ROOT,
+                backup_root=backup_root,
+                work_root=work_root,
+                workspace=ws,
+                dry_run=is_dry,
+                force=args.force,
+            ),
+            verify_fn=lambda env: run_verification(catalog=catalog, env_info=env),
+            rollback_fn=lambda env: run_rollback_workflow(
+                catalog=catalog,
+                env_info=env,
+                backup_root=backup_root,
+                backup_path=Path(args.backup_path) if args.backup_path else None,
+                dry_run=False,
+                force=args.force,
+            ),
             initial_workspace=workspace,
-            force=args.force,
         )
+        return tui.run()
     except KeyboardInterrupt:
-        get_logger().log("WARN", "Interrupted by user.")
+        logger.log("WARN", "Interrupted by user.")
         return 130
     except Exception as exc:
-        get_logger().log("ERROR", f"Fatal error: {exc}")
+        logger.log("ERROR", f"Fatal error: {exc}")
         return 1
     finally:
         if work_root.exists():

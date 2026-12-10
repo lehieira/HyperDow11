@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hyperdow11"
-version = "1.0.0"
+version = "1.1.0"
 description = "HyperDow11 - Zero-UI Terminal CLI for Windows 11 Enterprise LTSC 2024 Full Store/WinGet Restorer, Modular Better-Skill & Debloat"
 readme = "README.md"
 requires-python = ">=3.9"

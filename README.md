@@ -22,7 +22,7 @@ Công cụ **thuần Terminal (Zero-UI)** viết hoàn toàn bằng **Python 3 S
 
 ## Cách sử dụng trên Terminal (Zero-UI)
 
-### 1. Chế độ Menu tương tác chọn option riêng biệt
+### 1. Chế độ Modern Tabbed Terminal TUI (Phím mũi tên + Space)
 ```cmd
 git clone https://github.com/lehieira/HyperDow11.git
 cd HyperDow11
@@ -33,12 +33,15 @@ Hoặc chạy trực tiếp bằng Python:
 py -3 hyperdow11.py
 ```
 
-Trong Menu tương tác chữ của **HyperDow11**, bạn có thể tinh chỉnh tự do từng mục:
-- Nhập số hoặc dải số như `1,3,5-8` để bật/tắt `[x]`/`[ ]` từng tính năng riêng biệt.
-- `g <nhóm>` (vd: `g apps`, `g codecs`, `g better_skill`) để bật/tắt cả nhóm.
-- `p <preset>` (`minimal`, `standard`, `full`, `better_skill`) để nạp nhanh bộ mẫu rồi tùy biến tiếp.
-- `w <đường_dẫn>` để chọn thư mục dự án sync `.agents/` cho `bs.skills`.
-- `r` để chạy cài đặt các mục đã chọn | `d` để chạy thử `--dry-run` | `v` để kiểm tra sức khỏe | `u` để Rollback | `q` để thoát.
+Giao diện **Tabbed Terminal TUI v1.1** (thuần Python Standard Library `msvcrt` + khung bo góc Unicode, không cần `pip install`) hiển thị gọn trong 1 màn hình với 8 Tab theo nhóm, badge trạng thái thực (`INSTALLED`/`MISSING`/`ADMIN`/`USER`) và khung mô tả chi tiết tiếng Việt:
+- `↑` / `↓` (hoặc `k` / `j`): Di chuyển giữa các option trong Tab đang mở.
+- `Space`: Bật/tắt `[✓]` / `[ ]` từng tính năng riêng biệt.
+- `←` / `→` / `Tab` / phím số `1..8`: Chuyển nhanh qua lại giữa 8 Tab nhóm.
+- `A`: Chọn / bỏ chọn toàn bộ option trong Tab hiện tại.
+- `P`: Mở hộp chọn nhanh **Preset** (`Minimal`, `Standard`, `Full`, `Better-Skill`, `Select All`, `Clear All`).
+- `S`: Xem màn hình tóm tắt toàn bộ các mục đã tick.
+- `W`: Đặt thư mục project (`--workspace`) để sync `.agents/` cho `bs.skills`.
+- `R`: Xác nhận & chạy cài đặt | `D`: Chạy thử `--dry-run` | `V`: Kiểm tra sức khỏe | `U`: Rollback | `Q` / `Esc`: Thoát.
 
 ### 2. Chế độ dòng lệnh tự động (Granular CLI Flags)
 ```cmd

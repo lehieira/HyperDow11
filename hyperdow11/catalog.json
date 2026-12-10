@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "target_os": "Windows 11 Enterprise LTSC 2024 (24H2 / Build 26100+)",
   "min_build_number": 26100,
   "required_services": [
@@ -51,20 +51,23 @@
     }
   ],
   "groups": [
-    {"id": "ltsc_core", "title": "1. Windows 11 LTSC 2024 Core (WinGet + Microsoft Store)"},
-    {"id": "apps", "title": "2. Windows 11 Everyday Built-in Apps"},
-    {"id": "codecs", "title": "3. Media Codecs & Image Extensions"},
-    {"id": "xbox", "title": "4. Xbox & Gaming Ecosystem"},
-    {"id": "runtimes", "title": "5. Essential Windows Runtimes"},
-    {"id": "system", "title": "6. Standard Windows 11 System Features"},
-    {"id": "better_skill", "title": "7. Better-Skill (Modular Antigravity + Terminal Stack)"},
-    {"id": "debloat", "title": "8. Windows 11 Debloat (Coming Soon - Next Discussion)"}
+    {"id": "ltsc_core", "tab_title": "LTSC Core", "title": "1. Windows 11 LTSC 2024 Core (WinGet + Microsoft Store)"},
+    {"id": "apps", "tab_title": "Win11 Apps", "title": "2. Windows 11 Everyday Built-in Apps"},
+    {"id": "codecs", "tab_title": "Codecs", "title": "3. Media Codecs & Image Extensions"},
+    {"id": "xbox", "tab_title": "Xbox/Game", "title": "4. Xbox & Gaming Ecosystem"},
+    {"id": "runtimes", "tab_title": "Runtimes", "title": "5. Essential Windows Runtimes"},
+    {"id": "system", "tab_title": "System UX", "title": "6. Standard Windows 11 System Features"},
+    {"id": "better_skill", "tab_title": "Better-Skill", "title": "7. Better-Skill (Modular Antigravity + Terminal Stack)"},
+    {"id": "debloat", "tab_title": "Debloat", "title": "8. Windows 11 Debloat (Coming Soon - Next Discussion)"}
   ],
   "options": [
     {
       "id": "ltsc.preflight",
       "group": "ltsc_core",
+      "short_label": "Repair Services & Store Policies",
       "label": "Repair Required Windows Services & Unblock Store Policies (Auto-Backup)",
+      "badge": "BACKUP",
+      "description": "Sao lưu Registry/Service vào backups/ trước khi bật 9 dịch vụ cốt lõi (wuauserv, ClipSVC, InstallService...) và gỡ Group Policy chặn Store.",
       "kind": "preflight",
       "requires_admin": true,
       "requires_ltsc_build": true
@@ -72,7 +75,10 @@
     {
       "id": "ltsc.winget",
       "group": "ltsc_core",
+      "short_label": "WinGet (Desktop App Installer)",
       "label": "WinGet / App Installer (Official microsoft/winget-cli + winget/msstore sources)",
+      "badge": "OFFICIAL",
+      "description": "Tải bản phát hành mới nhất từ GitHub microsoft/winget-cli, xác minh chữ ký Microsoft, cài dependencies đúng CPU và kích hoạt nguồn winget + msstore.",
       "kind": "winget",
       "requires_admin": true,
       "requires_ltsc_build": true
@@ -80,7 +86,10 @@
     {
       "id": "ltsc.store",
       "group": "ltsc_core",
+      "short_label": "Microsoft Store (2-Tier)",
       "label": "Microsoft Store (2-Tier: wsreset -i + Official Microsoft FE3 SOAP Fallback)",
+      "badge": "2-TIER",
+      "description": "Cài Microsoft Store qua wsreset -i tích hợp trên LTSC 2024; nếu thất bại tự động chuyển sang Microsoft FE3 SOAP API chính chủ tải trực tiếp từ CDN.",
       "kind": "store",
       "requires_admin": true,
       "requires_ltsc_build": true
@@ -88,7 +97,10 @@
     {
       "id": "ltsc.store_core",
       "group": "ltsc_core",
+      "short_label": "Store Purchase & Xbox Identity",
       "label": "Store Purchase App & Xbox Identity Provider (Sign-in & App Acquisition)",
+      "badge": "CORE",
+      "description": "Cài Microsoft.StorePurchaseApp và Microsoft.XboxIdentityProvider — bắt buộc để tải/mua ứng dụng trong Store và đăng nhập tài khoản Microsoft.",
       "kind": "store_core",
       "requires_admin": true,
       "requires_ltsc_build": true,
@@ -100,7 +112,10 @@
     {
       "id": "app.photos",
       "group": "apps",
+      "short_label": "Microsoft Photos",
       "label": "Microsoft Photos",
+      "badge": "APP",
+      "description": "Trình xem và chỉnh sửa ảnh/video mặc định của Windows 11 (hỗ trợ xem HEIC/RAW khi cài kèm Media Codecs).",
       "kind": "store_app",
       "store_id": "9WZDNCRFJBH4",
       "source": "msstore",
@@ -112,7 +127,10 @@
     {
       "id": "app.snipping",
       "group": "apps",
+      "short_label": "Snipping Tool",
       "label": "Snipping Tool",
+      "badge": "APP",
+      "description": "Công cụ chụp ảnh & quay video màn hình mặc định Win 11 (phím tắt Win+Shift+S, hỗ trợ OCR trích chữ từ ảnh).",
       "kind": "store_app",
       "store_id": "9MZ95KL8MR0L",
       "source": "msstore",
@@ -124,7 +142,10 @@
     {
       "id": "app.calculator",
       "group": "apps",
+      "short_label": "Windows Calculator",
       "label": "Windows Calculator",
+      "badge": "APP",
+      "description": "Máy tính hiện đại của Windows 11 (Standard, Scientific, Programmer, Date & Unit Converter).",
       "kind": "store_app",
       "store_id": "9WZDNCRFHVN5",
       "source": "msstore",
@@ -136,7 +157,10 @@
     {
       "id": "app.notepad",
       "group": "apps",
+      "short_label": "Windows Notepad (Modern)",
       "label": "Windows Notepad (Modern)",
+      "badge": "APP",
+      "description": "Notepad phiên bản Windows 11 có hỗ trợ nhiều Tab, Dark Mode và tự lưu phiên làm việc.",
       "kind": "store_app",
       "store_id": "9MSMLRH6LZF3",
       "source": "msstore",
@@ -148,7 +172,10 @@
     {
       "id": "app.paint",
       "group": "apps",
+      "short_label": "Microsoft Paint",
       "label": "Microsoft Paint",
+      "badge": "APP",
+      "description": "Ứng dụng vẽ Paint bản Windows 11 hỗ trợ Layers, nền trong suốt PNG và giao diện Dark Mode.",
       "kind": "store_app",
       "store_id": "9PCFS5B6T72H",
       "source": "msstore",
@@ -160,7 +187,10 @@
     {
       "id": "app.clock",
       "group": "apps",
+      "short_label": "Windows Clock & Alarms",
       "label": "Windows Clock & Alarms",
+      "badge": "APP",
+      "description": "Đồng hồ bấm giờ, báo thức, giờ thế giới và Focus Sessions tích hợp trên Windows 11.",
       "kind": "store_app",
       "store_id": "9WZDNCRFJ3PR",
       "source": "msstore",
@@ -172,7 +202,10 @@
     {
       "id": "app.camera",
       "group": "apps",
+      "short_label": "Windows Camera",
       "label": "Windows Camera",
+      "badge": "APP",
+      "description": "Ứng dụng Camera mặc định để chụp ảnh, quay video và quét mã QR bằng webcam máy tính.",
       "kind": "store_app",
       "store_id": "9WZDNCRFJBBG",
       "source": "msstore",
@@ -184,7 +217,10 @@
     {
       "id": "app.recorder",
       "group": "apps",
+      "short_label": "Sound Recorder",
       "label": "Windows Sound Recorder",
+      "badge": "APP",
+      "description": "Trình ghi âm nhẹ, giao diện Windows 11 hỗ trợ xuất định dạng M4A, MP3, WAV và FLAC.",
       "kind": "store_app",
       "store_id": "9WZDNCRFHWKN",
       "source": "msstore",
@@ -196,7 +232,10 @@
     {
       "id": "app.mediaplayer",
       "group": "apps",
+      "short_label": "Windows Media Player",
       "label": "Windows Media Player",
+      "badge": "APP",
+      "description": "Trình phát nhạc & video mặc định thế hệ mới của Windows 11 (hỗ trợ đa định dạng media).",
       "kind": "store_app",
       "store_id": "9WZDNCRFJ3PT",
       "source": "msstore",
@@ -208,7 +247,10 @@
     {
       "id": "app.terminal",
       "group": "apps",
+      "short_label": "Windows Terminal (Store)",
       "label": "Windows Terminal (Store)",
+      "badge": "APP",
+      "description": "Windows Terminal bản Microsoft Store (hỗ trợ đa Tab, Split Pane, GPU rendering, UTF-8 & Nerd Font).",
       "kind": "store_app",
       "store_id": "9N0DX20HK701",
       "source": "msstore",
@@ -220,7 +262,10 @@
     {
       "id": "codec.heif",
       "group": "codecs",
+      "short_label": "HEIF Image Extensions",
       "label": "HEIF Image Extensions (iPhone HEIC support)",
+      "badge": "CODEC",
+      "description": "Giải mã và hiển thị thumbnail ảnh định dạng HEIF / HEIC chụp từ iPhone ngay trong File Explorer và Photos.",
       "kind": "store_app",
       "store_id": "9PMMSR1CGPWG",
       "source": "msstore",
@@ -232,7 +277,10 @@
     {
       "id": "codec.webp",
       "group": "codecs",
+      "short_label": "WebP Image Extensions",
       "label": "WebP Image Extensions",
+      "badge": "CODEC",
+      "description": "Hỗ trợ xem trực tiếp và hiện ảnh thu nhỏ (thumbnail) cho định dạng ảnh WebP trên Windows.",
       "kind": "store_app",
       "store_id": "9PG2DK419DRG",
       "source": "msstore",
@@ -244,7 +292,10 @@
     {
       "id": "codec.raw",
       "group": "codecs",
+      "short_label": "Raw Image Extension",
       "label": "Raw Image Extension",
+      "badge": "CODEC",
+      "description": "Đọc ảnh RAW (.CR2, .NEF, .ARW, .DNG...) từ máy ảnh chuyên nghiệp trực tiếp trong Explorer và Photos.",
       "kind": "store_app",
       "store_id": "9NCTDW2W1BH8",
       "source": "msstore",
@@ -256,7 +307,10 @@
     {
       "id": "codec.av1",
       "group": "codecs",
+      "short_label": "AV1 Video Extension",
       "label": "AV1 Video Extension",
+      "badge": "CODEC",
+      "description": "Giải mã video chuẩn AV1 tăng tốc phần cứng cho trình duyệt, YouTube 4K/8K và trình phát video Win 11.",
       "kind": "store_app",
       "store_id": "9MVZQVXJBQ9V",
       "source": "msstore",
@@ -268,7 +322,10 @@
     {
       "id": "codec.vp9",
       "group": "codecs",
+      "short_label": "VP9 Video Extensions",
       "label": "VP9 Video Extensions",
+      "badge": "CODEC",
+      "description": "Hỗ trợ tăng tốc phần cứng giải mã video VP9 (YouTube/WebM) tiết kiệm CPU & pin laptop.",
       "kind": "store_app",
       "store_id": "9N4D0MSMP0PT",
       "source": "msstore",
@@ -280,7 +337,10 @@
     {
       "id": "codec.webmedia",
       "group": "codecs",
+      "short_label": "Web Media Extensions",
       "label": "Web Media Extensions (OGG/Vorbis/Theora)",
+      "badge": "CODEC",
+      "description": "Bổ sung bộ giải mã OGG, Vorbis và Theora chuẩn mở cho toàn bộ ứng dụng media trên Windows 11.",
       "kind": "store_app",
       "store_id": "9N5TDP8VCMHS",
       "source": "msstore",
@@ -292,7 +352,10 @@
     {
       "id": "codec.mpeg2",
       "group": "codecs",
+      "short_label": "MPEG-2 Video Extension",
       "label": "MPEG-2 Video Extension",
+      "badge": "CODEC",
+      "description": "Phát trực tiếp các tệp video MPEG-1 / MPEG-2 (.mpg, .mpeg, .ts, .m2ts) không cần cài codec ngoài.",
       "kind": "store_app",
       "store_id": "9N95Q1ZZPMH4",
       "source": "msstore",
@@ -304,7 +367,10 @@
     {
       "id": "xbox.services",
       "group": "xbox",
+      "short_label": "Gaming Services",
       "label": "Gaming Services",
+      "badge": "GAME",
+      "description": "Dịch vụ nền bắt buộc để tải, cài đặt và chạy game từ Microsoft Store / PC Game Pass trên LTSC.",
       "kind": "store_app",
       "store_id": "9MWPM2CQNLHN",
       "source": "msstore",
@@ -316,7 +382,10 @@
     {
       "id": "xbox.app",
       "group": "xbox",
+      "short_label": "Xbox App",
       "label": "Xbox App",
+      "badge": "GAME",
+      "description": "Ứng dụng Xbox chính chủ quản lý thư viện PC Game Pass, bạn bè và đồng bộ lưu game trên đám mây.",
       "kind": "store_app",
       "store_id": "9MV0B5HZVK9Z",
       "source": "msstore",
@@ -328,7 +397,10 @@
     {
       "id": "xbox.gamebar",
       "group": "xbox",
+      "short_label": "Xbox Game Bar",
       "label": "Xbox Game Bar",
+      "badge": "GAME",
+      "description": "Overlay Win+G hỗ trợ đo FPS/GPU/CPU, quay màn hình game nhanh và điều chỉnh âm lượng từng ứng dụng.",
       "kind": "store_app",
       "store_id": "9NZKPSTSNW4P",
       "source": "msstore",
@@ -340,7 +412,10 @@
     {
       "id": "rt.vcredist",
       "group": "runtimes",
+      "short_label": "Visual C++ 2015-2022 Redist",
       "label": "Microsoft Visual C++ 2015-2022 Redistributable (Auto Arch)",
+      "badge": "RUNTIME",
+      "description": "Thư viện C++ thiết yếu cho đa số phần mềm và game Windows (tự chọn x64+x86 hoặc arm64 theo CPU).",
       "kind": "runtime_vcredist",
       "requires_admin": true,
       "requires_ltsc_build": false
@@ -348,7 +423,10 @@
     {
       "id": "rt.dotnet8",
       "group": "runtimes",
+      "short_label": ".NET Desktop Runtime 8",
       "label": "Microsoft .NET Desktop Runtime 8",
+      "badge": "RUNTIME",
+      "description": "Môi trường chạy .NET 8 LTS cho các ứng dụng desktop hiện đại trên Windows 11.",
       "kind": "winget_app",
       "winget_id": "Microsoft.DotNet.DesktopRuntime.8",
       "source": "winget",
@@ -359,7 +437,10 @@
     {
       "id": "sys.tweaks",
       "group": "system",
+      "short_label": "Standard Win 11 UX Tweaks",
       "label": "Standard Win 11 UX (Sideloading, Clipboard History Win+V, MSA Sign-in)",
+      "badge": "TWEAK",
+      "description": "Bật lịch sử Clipboard (Win+V), cho phép cài file .msix/.appx tin cậy (AppModelUnlock) và cho phép đăng nhập tài khoản Microsoft.",
       "kind": "system_tweaks",
       "requires_admin": true,
       "requires_ltsc_build": false
@@ -367,7 +448,10 @@
     {
       "id": "sys.wsl2",
       "group": "system",
+      "short_label": "WSL2 & Virtual Machine Platform",
       "label": "WSL2 & Virtual Machine Platform (Optional Windows Features)",
+      "badge": "FEATURE",
+      "description": "Kích hoạt Windows Subsystem for Linux (WSL2) và Virtual Machine Platform cho lập trình viên / Docker.",
       "kind": "optional_features",
       "features": ["Microsoft-Windows-Subsystem-Linux", "VirtualMachinePlatform"],
       "requires_admin": true,
@@ -376,7 +460,10 @@
     {
       "id": "bs.skills",
       "group": "better_skill",
+      "short_label": "Antigravity Skills & Plugins",
       "label": "Better-Skill: Antigravity Global Skills (26), Plugins (5), Rules (10) & AGENTS.md",
+      "badge": "AI-KIT",
+      "description": "Đồng bộ 26 Global Skills, 5 Plugins (17 skills), 10 Rules và AGENTS.md vào ~/.gemini/ (+ tùy chọn bấm W để sync .agents/ vào project).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -384,7 +471,10 @@
     {
       "id": "bs.git",
       "group": "better_skill",
+      "short_label": "Git for Windows",
       "label": "Better-Skill: Git for Windows (Git.Git)",
+      "badge": "DEV",
+      "description": "Cài đặt Git CLI chính chủ qua WinGet (bỏ qua an toàn nếu máy đã cài sẵn Git).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -392,7 +482,10 @@
     {
       "id": "bs.wt",
       "group": "better_skill",
+      "short_label": "Windows Terminal 1.25 + '/~'",
       "label": "Better-Skill: Windows Terminal 1.25.3131.0 + Merge '/~' Profile",
+      "badge": "TERM",
+      "description": "Cài Windows Terminal 1.25.3131.0 (MSIX + fallback winget) và gộp an toàn profile '/~' kèm backup settings.json.bak.",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -400,7 +493,10 @@
     {
       "id": "bs.pwsh7",
       "group": "better_skill",
+      "short_label": "PowerShell 7.7.0",
       "label": "Better-Skill: PowerShell 7.7.0 (MSIX Bundle + WinGet Fallback)",
+      "badge": "SHELL",
+      "description": "Cài đặt PowerShell 7.7.0 trực tiếp từ gói MSIX chính chủ Microsoft (tự fallback sang WinGet nếu cần).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -408,7 +504,10 @@
     {
       "id": "bs.omp",
       "group": "better_skill",
+      "short_label": "Oh My Posh + Theme + $PROFILE",
       "label": "Better-Skill: Oh My Posh + custom.omp.json + PowerShell $PROFILE Merge",
+      "badge": "PROMPT",
+      "description": "Cài Oh My Posh, chép theme custom.omp.json, gộp an toàn khối cấu hình vào $PROFILE (PS 5.1 & 7) và đặt CurrentUser RemoteSigned.",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -416,7 +515,10 @@
     {
       "id": "bs.font",
       "group": "better_skill",
+      "short_label": "Persistent FiraCode Nerd Font",
       "label": "Better-Skill: Persistent FiraCode Nerd Font (TTF Name ID 4 + ACL + Win32)",
+      "badge": "FONT",
+      "description": "Cài font FiraCode Nerd Font bền vững sau Restart (đọc tên chuẩn từ binary TTF Name ID 4, đăng ký HKLM/HKCU + cấp SID ACL FontCache).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -424,7 +526,10 @@
     {
       "id": "bs.ide_font",
       "group": "better_skill",
+      "short_label": "IDE Terminal Font Merge",
       "label": "Better-Skill: Merge FiraCode Nerd Font into VS Code & Antigravity IDE",
+      "badge": "IDE",
+      "description": "Tự động gộp an toàn terminal.integrated.fontFamily = 'FiraCode Nerd Font' vào VS Code & Antigravity IDE (giữ nguyên mọi cấu hình cũ).",
       "kind": "better_skill",
       "requires_admin": false,
       "requires_ltsc_build": false
@@ -432,7 +537,10 @@
     {
       "id": "debloat.placeholder",
       "group": "debloat",
+      "short_label": "Windows 11 Debloat (Coming Soon)",
       "label": "[COMING SOON] Windows 11 LTSC Debloat Module (Ready for Next Discussion)",
+      "badge": "SOON",
+      "description": "Khung mô-đun Debloat đã dựng sẵn (hỗ trợ Backup/Rollback an toàn) — sẽ bổ sung các tùy chọn tối ưu sau khi chốt danh sách ở bước tiếp theo.",
       "kind": "debloat",
       "selectable": false,
       "requires_admin": true,
@@ -441,6 +549,7 @@
   ],
   "presets": {
     "minimal": {
+      "title": "Minimal LTSC",
       "label": "Minimal LTSC (WinGet + MS Store + Core Store + Media Codecs + Tweaks)",
       "options": [
         "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
@@ -449,6 +558,7 @@
       ]
     },
     "standard": {
+      "title": "Standard",
       "label": "Standard Win 11 Experience (Recommended: Minimal + Everyday Win 11 Apps)",
       "options": [
         "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
@@ -459,6 +569,7 @@
       ]
     },
     "full": {
+      "title": "Full Stack",
       "label": "Full Win 11 + Gaming + Runtimes + WSL2 + Better-Skill",
       "options": [
         "ltsc.preflight", "ltsc.winget", "ltsc.store", "ltsc.store_core",
@@ -472,6 +583,7 @@
       ]
     },
     "better_skill": {
+      "title": "Better-Skill",
       "label": "Better-Skill Full Suite (Skills + Terminal + Pwsh7 + Oh My Posh + Font + IDE)",
       "options": [
         "bs.skills", "bs.git", "bs.wt", "bs.pwsh7", "bs.omp", "bs.font", "bs.ide_font"

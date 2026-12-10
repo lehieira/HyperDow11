@@ -1,7 +1,8 @@
-"""Post-installation health verification and structured Terminal summary for HyperDow11."""
+"""Post-installation health verification and boxed colored Terminal summary for HyperDow11."""
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -13,6 +14,18 @@ from hyperdow11.modules.preflight import (
 from hyperdow11.modules.store import get_store_status
 from hyperdow11.modules.windows_apps import is_package_installed
 from hyperdow11.modules.winget import get_winget_status
+from hyperdow11.tui import (
+    ASCII_BOX,
+    UNICODE_BOX,
+    Palette,
+    box_bottom,
+    box_line,
+    box_mid,
+    box_top,
+    pad_right,
+    supports_unicode_console,
+    truncate_visible,
+)
 
 
 def run_verification(
@@ -107,28 +120,68 @@ def run_verification(
         }
     )
 
-    # Render crisp terminal table
-    logger.section("VERIFICATION SUMMARY (HyperDow11)")
-    logger.log("STEP", f"{'COMPONENT':<24} {'STATUS':<8} DETAILS")
-    logger.log("STEP", f"{'-' * 24} {'-' * 8} {'-' * 40}")
+    # Render crisp bordered verification summary box
+    try:
+        cols = shutil.get_terminal_size(fallback=(92, 30)).columns
+    except Exception:
+        cols = 92
+    width = max(78, min(cols - 2, 108))
+    box = UNICODE_BOX if supports_unicode_console() else ASCII_BOX
+    pal = Palette(enabled=logger._ansi_enabled)
+    inner_w = width - 4
 
-    pass_cnt = warn_cnt = fail_cnt = 0
+    pass_cnt = sum(1 for c in checks if c["status"] == "PASS")
+    warn_cnt = sum(1 for c in checks if c["status"] == "WARN")
+    fail_cnt = sum(1 for c in checks if c["status"] == "FAIL")
+    overall = "PASS" if (fail_cnt == 0 and warn_cnt == 0) else ("PASS_WITH_WARNINGS" if fail_cnt == 0 else "INCOMPLETE")
+
+    comp_w = 24
+    stat_w = 8
+    det_w = max(24, inner_w - comp_w - stat_w - 4)
+
+    table_lines = [
+        box_top(width, box, pal),
+        box_line(pal.accent("VERIFICATION SUMMARY (HyperDow11)"), width, box, pal),
+        box_mid(width, box, pal),
+        box_line(
+            pad_right(pal.dim("COMPONENT"), comp_w) + "  "
+            + pad_right(pal.dim("STATUS"), stat_w) + "  "
+            + pad_right(pal.dim("DETAILS"), det_w),
+            width, box, pal,
+        ),
+    ]
+
     for c in checks:
         st_code = c["status"]
         if st_code == "PASS":
-            lvl = "OK"
-            pass_cnt += 1
+            pill = pal.green("[PASS]")
         elif st_code == "WARN":
-            lvl = "WARN"
-            warn_cnt += 1
+            pill = pal.yellow("[WARN]")
         else:
-            lvl = "ERROR"
-            fail_cnt += 1
-        logger.log(lvl, f"{c['component']:<24} [{st_code:<4}]   {c['detail']}")
+            pill = pal.red("[FAIL]")
 
-    overall = "PASS" if (fail_cnt == 0 and warn_cnt == 0) else ("PASS_WITH_WARNINGS" if fail_cnt == 0 else "INCOMPLETE")
-    logger.log("STEP", "-" * 74)
-    logger.log("STEP", f"Result: {overall} (PASS={pass_cnt}, WARN={warn_cnt}, FAIL={fail_cnt})")
+        row = (
+            pad_right(pal.text(c["component"]), comp_w) + "  "
+            + pad_right(pill, stat_w) + "  "
+            + pad_right(pal.dim(truncate_visible(c["detail"], det_w)), det_w)
+        )
+        table_lines.append(box_line(row, width, box, pal))
+
+    result_pill = pal.green(overall) if overall == "PASS" else (pal.yellow(overall) if overall == "PASS_WITH_WARNINGS" else pal.red(overall))
+    summary_row = (
+        pal.title("Result: ") + result_pill
+        + pal.dim("   |   ")
+        + pal.green(f"PASS={pass_cnt}") + "  "
+        + pal.yellow(f"WARN={warn_cnt}") + "  "
+        + pal.red(f"FAIL={fail_cnt}")
+    )
+    table_lines.append(box_mid(width, box, pal))
+    table_lines.append(box_line(summary_row, width, box, pal))
+    table_lines.append(box_bottom(width, box, pal))
+
+    print("\n" + "\n".join(table_lines), flush=True)
+    # Also persist clean plain log summary
+    logger.log("INFO", f"VERIFICATION SUMMARY: {overall} (PASS={pass_cnt}, WARN={warn_cnt}, FAIL={fail_cnt})")
 
     return {
         "overall": overall,
